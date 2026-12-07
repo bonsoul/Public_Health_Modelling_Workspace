@@ -132,19 +132,43 @@ python "R Scripts/02_visualize.py"
 python "R Scripts/03_model.py"
 ```
 
-| Step | Reads | Produces |
-|---|---|---|
-| `01_clean.py` | `tables/tips.csv` | `tables/tips_clean.csv` with cleaned records and the `tip_pct` field |
-| `02_visualize.py` | `tables/tips_clean.csv` | `Images/tip_drivers_barchart.png`, a chart of standardised regression coefficients |
-| `03_model.py` | `tables/tips_clean.csv` | `outputs/model_results.txt` with test-set metrics and a baseline comparison |
+The pipeline reads `tables/tips.csv` and creates:
 
-Generated files are excluded from version control through `.gitignore`.
+- `tables/tips_clean.csv` — cleaned records and the `tip_pct` field
+- `Images/tip_drivers_barchart.png` — standardised regression coefficients
+- `outputs/model_results.txt` — test-set metrics and baseline comparison
 
-### Cholera modelling (R)
+These generated files are ignored by Git.
 
-Open `Chorela_Modelling/modelling_script.R`. It cleans a Kenyan cholera line list (2008–2023), runs descriptive epidemiology, fits mixed-effects models for mortality risk and forecasts incidence. A fixed seed (`set.seed(123)`) keeps results reproducible.
+## R setup
 
----
+Open `r-modeling-benchpress.Rproj` in RStudio, or set the repository directory
+as the R working directory.
+
+Install package dependencies required by a specific script before running it.
+For example:
+
+```r
+install.packages(c("tidyverse", "rmarkdown"))
+```
+
+Render an R Markdown report with:
+
+```r
+rmarkdown::render(file.path("R Scripts", "NotebookName.Rmd"))
+```
+
+Paths and package requirements vary between scripts. Check the top of a script
+before execution and keep the working directory at the repository root.
+
+## Data and generated files
+
+- Treat files in `Datasets/` and other source folders as inputs.
+- Keep raw and sensitive data outside version control.
+- Review generated charts, tables, and `.html` reports before publication.
+- Do not upload confidential, identifiable, or participant-level records.
+- Where possible, preserve an audit trail between source data, script, output,
+  and report.
 
 ## Testing and validation
 
